@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Venkat Amit Kommineni — Data & AI Engineer</title>
+<meta name="description" content="GCP Data Engineer with production experience at Bayer. PySpark, dbt, Airflow, BigQuery and applied ML." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #e8ff5a;
+    --accent2: #5af0ff;
+    --accent3: #ff8a5a;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --card: #13131c;
+    --card-hover: #191926;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(232,255,90,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,255,90,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,255,90,0.06) 0%, transparent 70%);
+    top: 10%;
+    right: -10%;
+    pointer-events: none;
+  }
+
+  .hero-glow-2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(90,240,255,0.05) 0%, transparent 70%);
+    bottom: 20%;
+    left: -5%;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+
+  .hero-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s forwards;
+  }
+
+  .hero-tagline strong { color: var(--text); font-weight: 600; }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.45s forwards;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+  }
+  .btn-primary:hover { background: #d4eb40; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,255,90,0.25); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-location {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    opacity: 0;
+    animation: fadeIn 1s 0.8s forwards;
+  }
+
+  .location-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .location-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent2); }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── BAYER EXPERIENCE ── */
+  .experience-block {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .exp-meta {}
+
+  .exp-company {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .exp-via {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .exp-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 3px;
+    background: rgba(232,255,90,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(232,255,90,0.15);
+    letter-spacing: 0.06em;
+  }
+
+  .tag.blue { background: rgba(90,240,255,0.08); color: var(--accent2); border-color: rgba(90,240,255,0.15); }
+  .tag.orange { background: rgba(255,138,90,0.08); color: var(--accent3); border-color: rgba(255,138,90,0.15); }
+
+  .exp-achievements {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .achievement {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .achievement:hover {
+    border-color: rgba(232,255,90,0.2);
+    background: var(--card-hover);
+  }
+
+  .achievement-metric {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+
+  .achievement-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .achievement-text strong { color: var(--text); }
+
+  /* ── FEATURED PROJECT ── */
+  #projects { border-top: 1px solid var(--border); }
+
+  .project-featured {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    transition: border-color 0.2s;
+  }
+
+  .project-featured:hover { border-color: rgba(232,255,90,0.3); }
+
+  .project-header {
+    padding: 2rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .project-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(232,255,90,0.1);
+    border: 1px solid rgba(232,255,90,0.2);
+    padding: 0.25rem 0.75rem;
+    border-radius: 3px;
+  }
+
+  .project-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.8rem;
+    margin: 0.5rem 0;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .project-links { display: flex; gap: 0.75rem; }
+
+  .project-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .project-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── ARCHITECTURE DIAGRAM ── */
+  .arch-container {
+    padding: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .arch-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .arch-diagram {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .arch-layer {
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.02);
+    position: relative;
+  }
+
+  .arch-layer.bronze { border-color: rgba(255,138,90,0.3); }
+  .arch-layer.silver { border-color: rgba(180,180,220,0.3); }
+  .arch-layer.gold { border-color: rgba(232,255,90,0.3); }
+
+  .arch-layer-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .arch-layer.bronze .arch-layer-label { color: var(--accent3); }
+  .arch-layer.silver .arch-layer-label { color: #b4b4dc; }
+  .arch-layer.gold .arch-layer-label { color: var(--accent); }
+
+  .arch-layer-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .arch-layer-desc span {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+  }
+
+  .arch-arrow {
+    font-size: 1.5rem;
+    color: var(--border);
+    flex-shrink: 0;
+    padding: 0 0.75rem;
+  }
+
+  .arch-source {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(90,240,255,0.05);
+    border: 1px solid rgba(90,240,255,0.15);
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.08em;
+    display: inline-block;
+  }
+
+  .arch-source-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .arch-source-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(90,240,255,0.15);
+  }
+
+  /* ── PROJECT METRICS ── */
+  .project-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+  }
+
+  .p-metric {
+    padding: 1.5rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .p-metric:last-child { border-right: none; }
+
+  .p-metric-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem;
+    color: var(--accent);
+    display: block;
+  }
+
+  .p-metric-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* ── SECONDARY PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.75rem;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .project-card:hover {
+    border-color: rgba(90,240,255,0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+  }
+
+  .card-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .metric-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    background: rgba(90,240,255,0.08);
+    border: 1px solid rgba(90,240,255,0.15);
+    border-radius: 3px;
+    color: var(--accent2);
+  }
+
+  /* ── SKILLS ── */
+  #skills { border-top: 1px solid var(--border); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+  }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+  }
+
+  .skill-name { color: var(--text); }
+
+  .skill-bar {
+    width: 80px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .skill-fill.blue { background: var(--accent2); }
+  .skill-fill.orange { background: var(--accent3); }
+
+  /* ── ABOUT ── */
+  #about { border-top: 1px solid var(--border); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  .about-text p { margin-bottom: 1.25rem; }
+  .about-text strong { color: var(--text); }
+
+  .about-aside {}
+
+  .edu-block {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .edu-block:last-child { border-bottom: none; }
+
+  .edu-degree {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .edu-school {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    margin-bottom: 0.2rem;
+  }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  .edu-gpa {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    margin-top: 0.2rem;
+  }
+
+  .cert-list { list-style: none; }
+  .cert-list li {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .cert-list li::before { content: '→'; color: var(--accent); }
+
+  /* ── CONTACT ── */
+  #contact {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 6rem 3rem;
+  }
+
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-email {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232,255,90,0.3);
+    padding-bottom: 0.2rem;
+    transition: border-color 0.2s;
+    display: inline-block;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .contact-email:hover { border-color: var(--accent); }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .experience-block { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-location { display: none; }
+    .project-metrics { grid-template-columns: repeat(2, 1fr); }
+    .p-metric:nth-child(2) { border-right: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .arch-diagram { flex-direction: column; }
+    .arch-arrow { transform: rotate(90deg); }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">VA</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-inner">
+    <p class="hero-label">Data Engineer</p>
+    <h1 class="hero-name">Venkat <em>Amit</em><br/>Kommineni</h1>
+    <p class="hero-tagline">
+      I build <strong>production-grade data pipelines</strong> and ML systems. GCP, BigQuery, Airflow, PySpark and dbt in production at Fortune 500 scale. Currently open to new roles in Hyderabad and Bangalore.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">96%</span>
+        <span class="stat-label">Query Cost Reduction</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">57M+</span>
+        <span class="stat-label">Trips Processed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">BigQuery Objects</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">~70%</span>
+        <span class="stat-label">Deployment Acceleration</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="https://github.com/VenkatAmit" target="_blank" class="btn btn-outline">GitHub</a>
+      <a href="https://www.linkedin.com/in/venkat-amit/" target="_blank" class="btn btn-outline">LinkedIn</a>
+      <a href="mailto:amitkommineni@gmail.com" class="btn btn-outline">Email Me</a>
+    </div>
+    <div class="hero-location">
+      <div class="location-tag">
+        <span class="location-dot"></span>
+        Hyderabad, India
+      </div>
+      <div class="location-tag" style="color:#4a4a5a; font-size:0.65rem;">
+        Open to Hyderabad and Bangalore
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">Professional Experience</p>
+  <h2 class="section-title reveal">Eight months shipping real work at<br/><em>Bayer Crop Science</em></h2>
+  <div class="experience-block reveal">
+    <div class="exp-meta">
+      <div class="exp-company">Bayer Crop Science</div>
+      <div class="exp-role">DATA ENGINEER</div>
+      <div class="exp-period">Aug 2025 – Apr 2026</div>
+      <div class="exp-via">via Adaptive Technology Insights</div>
+      <div class="exp-stack">
+        <span class="tag">GCP</span>
+        <span class="tag">BigQuery</span>
+        <span class="tag">Airflow</span>
+        <span class="tag">Cloud Composer</span>
+        <span class="tag blue">Python</span>
+        <span class="tag blue">SQL</span>
+        <span class="tag orange">SAP HANA</span>
+        <span class="tag orange">GitHub Actions</span>
+      </div>
+    </div>
+    <ul class="exp-achievements">
+      <li class="achievement">
+        <span class="achievement-metric">50+</span>
+        <div class="achievement-text">
+          <strong>Production BigQuery objects delivered</strong> by designing a standardised multi-layer ETL pattern for the SAP HANA migration. Zero data loss, full audit trail, no rollbacks.
+        </div>
+      </li>
+      <li class="achievement">
+        <span class="achievement-metric">96%</span>
+        <div class="achievement-text">
+          <strong>Query cost reduction</strong> across 20+ North America core objects by redesigning partition keys and applying BigQuery clustering strategies. Saved thousands of dollars monthly and improved reporting SLAs for finance stakeholders.
+        </div>
+      </li>
+      <li class="achievement">
+        <span class="achievement-metric">90%</span>
+        <div class="achievement-text">
+          <strong>Manual pipeline triggers eliminated</strong> by engineering JSON-config-driven Airflow DAGs in Cloud Composer, backed by BigQuery stored procedures. Consistent SLA adherence across all production jobs.
+        </div>
+      </li>
+      <li class="achievement">
+        <span class="achievement-metric">~70%</span>
+        <div class="achievement-text">
+          <strong>Faster deployments with fewer errors</strong> by building a GitHub Actions CI/CD pipeline that auto-promotes DAG configs and SQL objects from dev through staging to production.
+        </div>
+      </li>
+      <li class="achievement">
+        <span class="achievement-metric">30%</span>
+        <div class="achievement-text">
+          <strong>Downstream data accuracy improved</strong> after I engineered deduplication logic on audit columns. This directly unblocked two business-critical BI dashboards that had been stalled on bad data.
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Portfolio Projects</p>
+  <h2 class="section-title reveal">Things I have built,<br/>tested and <em>shipped</em></h2>
+
+  <!-- FEATURED: CAB SPARK -->
+  <div class="project-featured reveal">
+    <div class="project-header">
+      <div>
+        <div class="project-badge">Featured Project</div>
+        <h3 class="project-title">cab-spark-data-pipeline</h3>
+        <p class="project-desc">A production-grade Bronze to Silver to Gold medallion pipeline that processes NYC yellow taxi data at scale. Fully orchestrated, tested, containerised and CI/CD ready.</p>
+        <div class="exp-stack" style="margin-top:1rem;">
+          <span class="tag">Apache Airflow</span>
+          <span class="tag">PySpark</span>
+          <span class="tag">Delta Lake</span>
+          <span class="tag blue">dbt</span>
+          <span class="tag blue">Great Expectations</span>
+          <span class="tag orange">PostgreSQL</span>
+          <span class="tag orange">Docker</span>
+          <span class="tag orange">GitHub Actions</span>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/VenkatAmit/cab-spark-data-pipeline" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <div class="arch-container">
+      <div class="arch-title">Medallion Architecture</div>
+      <div class="arch-source-wrap">
+        <div class="arch-source-line"></div>
+        <div class="arch-source">NYC TLC Parquet · Public S3</div>
+        <div class="arch-source-line"></div>
+      </div>
+      <div class="arch-diagram">
+        <div class="arch-layer bronze">
+          <div class="arch-layer-label">Bronze Layer: Raw Ingestion</div>
+          <div class="arch-layer-desc">
+            <span>BronzeIngestor (psycopg3 COPY)</span>
+            <span>Great Expectations validation</span>
+            <span>bronze_dag, @monthly, 06:00 UTC</span>
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-layer silver">
+          <div class="arch-layer-label">Silver Layer: Conformed</div>
+          <div class="arch-layer-desc">
+            <span>dbt incremental models</span>
+            <span>silver_trips + silver_zones</span>
+            <span>265 TLC zone seeds</span>
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-layer gold">
+          <div class="arch-layer-label">Gold Layer: Business Ready</div>
+          <div class="arch-layer-desc">
+            <span>PySpark Delta Lake MERGE</span>
+            <span>fact_trips, 3 dims, 2 agg models</span>
+            <span>gold_dag with ExternalTaskSensor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- METRICS -->
+    <div class="project-metrics">
+      <div class="p-metric">
+        <span class="p-metric-num">57M+</span>
+        <span class="p-metric-label">Trips Processed</span>
+      </div>
+      <div class="p-metric">
+        <span class="p-metric-num">23/23</span>
+        <span class="p-metric-label">Backfill Runs Green</span>
+      </div>
+      <div class="p-metric">
+        <span class="p-metric-num">21/21</span>
+        <span class="p-metric-label">dbt Schema Tests</span>
+      </div>
+      <div class="p-metric">
+        <span class="p-metric-num">7</span>
+        <span class="p-metric-label">CI Pipeline Jobs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECONDARY PROJECTS -->
+  <div class="projects-grid">
+    <a href="https://github.com/VenkatAmit/Macroeconomic-growth-prediction" target="_blank" class="project-card">
+      <div class="card-label">Applied ML — World Bank Data</div>
+      <h3 class="card-title">Macroeconomic Resilience Modelling</h3>
+      <p class="card-desc">A multi-target ML pipeline built on World Bank data spanning 217 countries. Models economic resilience and financial development across low and middle income country contexts, with SHAP explainability applied to Sub-Saharan Africa and South Asia.</p>
+      <div class="card-metrics">
+        <span class="metric-chip">XGBoost R²=0.905</span>
+        <span class="metric-chip">Ridge R²=0.98</span>
+        <span class="metric-chip">~1.1M rows</span>
+        <span class="metric-chip">8 MySQL tables</span>
+      </div>
+    </a>
+    <a href="https://github.com/VenkatAmit/Healthcare-risk-prediction" target="_blank" class="project-card">
+      <div class="card-label">Clinical ML — MIMIC-III ICU</div>
+      <h3 class="card-title">AKI Risk Prediction</h3>
+      <p class="card-desc">Built on a cohort of 40,000+ ICU patients extracted from MIMIC-III using BigQuery SQL on GCP. Applied SMOTE to handle class imbalance and structured the Random Forest output for clinical interpretability.</p>
+      <div class="card-metrics">
+        <span class="metric-chip">AUC 0.88</span>
+        <span class="metric-chip">Accuracy 83.4%</span>
+        <span class="metric-chip">+14pp vs baseline</span>
+        <span class="metric-chip">40K+ patients</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">Technical Skills</p>
+  <h2 class="section-title reveal">Tools I know<br/>well enough to <em>trust</em></h2>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">Cloud & Warehousing</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-name">BigQuery</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">GCP (Composer, GCS, CF)</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Delta Lake</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">AWS (S3, fundamentals)</span><div class="skill-bar"><div class="skill-fill" style="width:45%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Pipelines & Orchestration</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-name">Apache Airflow</span><div class="skill-bar"><div class="skill-fill blue" style="width:95%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">PySpark 3.4</span><div class="skill-bar"><div class="skill-fill blue" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">dbt</span><div class="skill-bar"><div class="skill-fill blue" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Great Expectations</span><div class="skill-bar"><div class="skill-fill blue" style="width:80%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Languages & DevOps</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-name">SQL (BigQuery, Postgres)</span><div class="skill-bar"><div class="skill-fill orange" style="width:95%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar"><div class="skill-fill orange" style="width:92%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">GitHub Actions CI/CD</span><div class="skill-bar"><div class="skill-fill orange" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Docker / Compose</span><div class="skill-bar"><div class="skill-fill orange" style="width:82%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <h2 class="section-title reveal">A bit about<br/><em>who I am</em></h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a GCP Data Engineer based in Hyderabad, India. I spent eight months at <strong>Bayer Crop Science</strong> (Fortune 500) via Adaptive Technology Insights, where I shipped 50+ BigQuery objects to production.</p>
+      <p>My background bridges <strong>enterprise data engineering</strong> (ETL design, medallion architecture, orchestration with Airflow) and <strong>applied machine learning</strong> (XGBoost, Random Forest, SHAP explainability) across global health and financial datasets.</p>
+      <p>I hold an <strong>M.S. in Business Analytics (GPA 3.87)</strong> from California State University, Northridge. I bring a production-first mindset to every project: mypy strict, pre-commit hooks, ADRs and proper documentation included.</p>
+      <p>I'm actively targeting <strong>Data Engineer, Analytics Engineer, and Applied AI/ML Engineer roles</strong> in Hyderabad and Bangalore, with a focus on GCC companies and product startups.</p>
+    </div>
+    <div class="about-aside">
+      <div class="edu-block">
+        <div class="edu-degree">M.S. Business Analytics</div>
+        <div class="edu-school">California State University, Northridge</div>
+        <div class="edu-year">May 2025</div>
+        <div class="edu-gpa">GPA 3.87 / 4.0</div>
+      </div>
+      <div class="edu-block">
+        <div class="edu-degree">PG Diploma, Financial Technology</div>
+        <div class="edu-school">University of Mumbai</div>
+        <div class="edu-year">Jun 2022</div>
+      </div>
+      <div class="edu-block">
+        <div class="edu-degree">B.Com, Commerce & Finance</div>
+        <div class="edu-school">Osmania University, Hyderabad</div>
+        <div class="edu-year">May 2018</div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <div class="skill-group-title" style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem;">Certifications</div>
+        <ul class="cert-list">
+          <li>Google Cloud Digital Leader</li>
+          <li>Data Analysis with Python (IBM)</li>
+          <li>Snowflake SnowPro Core (in progress)</li>
+          <li>Databricks Lakehouse (in progress)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-label" style="text-align:center;">Get In Touch</p>
+    <h2 class="section-title" style="text-align:center;">Open to <em>new roles</em><br/>in Hyderabad and Bangalore</h2>
+    <a href="mailto:amitkommineni@gmail.com" class="contact-email">amitkommineni@gmail.com</a>
+    <div class="contact-links">
+      <a href="https://github.com/VenkatAmit" target="_blank" class="btn btn-outline">GitHub</a>
+      <a href="https://www.linkedin.com/in/venkat-amit/" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-note">© 2026 Venkat Amit Kommineni</span>
+  <span class="footer-note">Hyderabad, India &nbsp;|&nbsp; +91-7702289491</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
